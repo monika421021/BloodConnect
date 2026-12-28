@@ -1,154 +1,380 @@
-# BloodConnect – Blood Donor Finder
+# 🩸 BloodConnect – Blood Donor Finder
 
-A complete MERN stack minor project for finding blood donors by blood group and city. Donors register with explicit consent. Phone numbers are never returned in public search results. Authenticated users can request contact details only when the donor has consented.
+**BloodConnect** is a full-stack web application developed to simplify the process of finding blood donors and managing blood donation requests. The platform connects people who need blood with potential donors through a centralized digital system.
 
-## Folder structure
+The application provides dedicated functionality for donor registration, blood donor searching, blood request management, user dashboards, and administrative operations.
 
-```
-Blood/
-├── README.md
-├── .gitignore
-├── client/                  React + Vite frontend
-│   ├── index.html
+BloodConnect aims to make donor discovery more accessible, improve communication between donors and recipients, and support the blood donation community through technology.
+
+---
+
+## 📌 Table of Contents
+
+- About the Project
+- Project Objectives
+- Key Features
+- Tech Stack
+- Application Modules
+- User Roles
+- Project Architecture
+- Database Design
+- API Architecture
+- Installation and Setup
+- Environment Configuration
+- Security Implementation
+- Future Enhancements
+- Learning Outcomes
+- Developer
+
+---
+
+## 🎯 About the Project
+
+Finding a suitable blood donor during an emergency can be challenging. People often depend on personal contacts or scattered information to find donors with the required blood group.
+
+BloodConnect addresses this challenge by providing a web-based platform where users can register as donors, search for available donors, and manage blood requests.
+
+The application follows a client-server architecture. The React frontend provides an interactive user interface, while the Node.js and Express backend handles business logic, authentication, and API requests. MongoDB is used to store application data.
+
+---
+
+## 🎯 Project Objectives
+
+- Create a centralized platform for blood donor discovery.
+- Allow users to register and manage their accounts.
+- Make donor searching easier using blood group and location.
+- Provide a system for managing blood requests.
+- Support administrative management of platform activities.
+- Maintain organized donor and request information.
+- Promote awareness and participation in blood donation.
+
+---
+
+## ✨ Key Features
+
+### 1. User Authentication
+- User Registration.
+- Secure Login functionality.
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Protected routes for authenticated users.
+- Secure access to authorized application modules.
+
+### 2. Donor Registration
+- Register as a blood donor.
+- Maintain donor-related information.
+- Store donor details in MongoDB.
+- Manage donor information through the application.
+
+### 3. Search Blood Donors
+- Search for donors based on blood group.
+- Filter donor information using location.
+- Display matching donor information.
+- Simplify the process of finding potential donors.
+
+### 4. User Dashboard
+- Access the application dashboard.
+- Navigate between different modules.
+- Manage donor-related activities.
+- Access available blood request functionality.
+
+### 5. Blood Request Management
+- Create blood requests.
+- View personal blood requests.
+- Manage request-related information.
+- Access the My Requests module.
+
+### 6. Donor Information Display
+- Display donor information through reusable donor cards.
+- Organize donor search results.
+- Provide a structured interface for viewing donor details.
+
+### 7. Admin Dashboard
+- Dedicated administrative dashboard.
+- Manage donor-related information.
+- Access blood request management.
+- Monitor platform data and statistics.
+
+### 8. Statistics Management
+- Backend statistics module.
+- Organized access to application-related statistics.
+- Administrative data management.
+
+### 9. Protected Application Routes
+- JWT-based route protection.
+- Authentication middleware.
+- Restricted access to protected application modules.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Vite | Frontend build tool |
+| JavaScript | Application functionality |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB | NoSQL database |
+| Mongoose | MongoDB object modeling |
+| JWT | Authentication |
+| bcrypt | Password hashing |
+| React Router | Frontend navigation |
+| npm | Package management |
+| Git & GitHub | Version control |
+
+---
+
+## 👥 User Roles
+
+### 1. Registered Users
+- Create an account.
+- Log in securely.
+- Register as a blood donor.
+- Search for donors.
+- Create blood requests.
+- View personal requests.
+
+### 2. Administrator
+- Access the admin dashboard.
+- Manage donor and request-related data.
+- Access administrative statistics.
+- Monitor application activities.
+
+---
+
+## 🏗️ Project Architecture
+
+BloodConnect follows a Client-Server Architecture.
+
+### Frontend – Client
+
+Developed using React.js and Vite.
+
+Responsibilities:
+- User interface and page rendering.
+- User registration and login screens.
+- Donor registration.
+- Blood donor search.
+- Blood request management.
+- Dashboard and navigation.
+- Communication with backend APIs.
+
+### Backend – Server
+
+Developed using Node.js and Express.js.
+
+Responsibilities:
+- Authentication and authorization.
+- Donor management.
+- Blood request operations.
+- Administrative operations.
+- Statistics management.
+- REST API handling.
+- Database communication.
+
+### Database – MongoDB
+
+MongoDB is used to store application information.
+
+Main data models:
+- User
+- Donor
+- BloodRequest
+
+---
+
+## 📁 Project Structure
+
+```text
+BloodConnect/
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── DonorCard
+│   │   │   ├── SearchForm
+│   │   │   └── ProtectedRoute
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── AdminDashboard
+│   │   │   ├── Dashboard
+│   │   │   ├── DonorRegistration
+│   │   │   ├── Login
+│   │   │   ├── Register
+│   │   │   ├── Search
+│   │   │   ├── RequestBlood
+│   │   │   └── MyRequests
+│   │   │
+│   │   └── ...
+│   │
 │   ├── package.json
-│   ├── vite.config.js
-│   ├── .env.example
-│   └── src/
-│       ├── App.jsx
-│       ├── main.jsx
-│       ├── index.css
-│       ├── context/AuthContext.jsx
-│       ├── services/api.js
-│       ├── components/
-│       └── pages/
-└── server/                  Node + Express + MongoDB API
-    ├── package.json
-    ├── .env.example
-    ├── .gitignore
-    └── src/
-        ├── server.js
-        ├── seed.js
-        ├── config/db.js
-        ├── models/
-        ├── routes/
-        ├── controllers/
-        ├── middleware/
-        └── utils/
+│   └── ...
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   ├── validation/
+│   │   ├── constants/
+│   │   └── server.js
+│   │
+│   ├── package.json
+│   └── .env.example
+│
+├── .gitignore
+└── README.md
 ```
 
-## Prerequisites
+---
 
-- Node.js 20+
-- MongoDB running locally (or a MongoDB Atlas connection string)
+## ⚙️ Installation and Setup
 
-## Environment variables
+### Prerequisites
 
-Copy `server/.env.example` to `server/.env` and set:
+Before running the application, install:
 
-| Variable | Purpose |
-| --- | --- |
-| `PORT` | API port (default `5000`) |
-| `MONGODB_URI` | MongoDB connection string |
-| `JWT_SECRET` | Long random secret used to sign tokens |
-| `JWT_EXPIRES_IN` | Token lifetime, e.g. `7d` |
-| `CLIENT_URL` | Frontend origin for CORS (`http://localhost:5173`) |
-| `ADMIN_EMAIL` | Demo admin email used by the seed script |
-| `ADMIN_PASSWORD` | Demo admin password (never commit real credentials) |
-| `ADMIN_NAME` | Display name for the seeded admin |
+- Node.js
+- npm
+- MongoDB
+- Git
+- Code Editor (VS Code recommended)
 
-Frontend (optional): copy `client/.env.example` to `client/.env`.
+### Step 1: Clone the Repository
 
-| Variable | Purpose |
-| --- | --- |
-| `VITE_API_URL` | API prefix. Default `/api` (Vite proxies to the backend) |
+```bash
+git clone https://github.com/monika421021/BloodConnect.git
+```
 
-## Setup and run (VS Code terminals)
+Navigate to the project directory:
 
-### 1. Start MongoDB
+```bash
+cd BloodConnect
+```
 
-If MongoDB is installed as a Windows service it may already be running. Otherwise start it, or use Atlas and put the URI in `server/.env`.
+### Step 2: Backend Setup
 
-### 2. Backend (Terminal 1)
+Open a terminal:
 
-```powershell
-cd D:\Blood\server
-copy .env.example .env
+```bash
+cd server
 npm install
-npm run seed
+```
+
+### Step 3: Configure Environment Variables
+
+Create a `.env` file inside the server directory using the provided `.env.example` file.
+
+Configure the required values for:
+
+- MongoDB connection string.
+- JWT authentication secret.
+- Backend port.
+
+Use your own local configuration. Do not upload actual passwords or secrets to GitHub.
+
+### Step 4: Start the Backend
+
+```bash
 npm run dev
 ```
 
-API: `http://localhost:5000/api/health`
+The backend development server is configured to run on port **5000**.
 
-### 3. Frontend (Terminal 2)
+### Step 5: Frontend Setup
 
-```powershell
-cd D:\Blood\client
+Open another terminal:
+
+```bash
+cd client
 npm install
-npm run dev
 ```
 
-App: `http://localhost:5173`
+Start the frontend using the development script configured in the client's `package.json`.
 
-Log in as the seeded admin using `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `server/.env`.
+---
 
-## Database setup
+## 🔐 Security Implementation
 
-1. Create a database named `bloodconnect` (the URI in `.env.example` does this automatically).
-2. Collections are created by Mongoose: `users`, `donors`, `bloodrequests`.
-3. Run `npm run seed` in `server` to create/update the admin user from environment variables.
+BloodConnect includes several security-related implementations:
 
-## API endpoints
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Authentication middleware.
+- Protected frontend routes.
+- Backend request validation.
+- Environment-based configuration for sensitive values.
 
-All JSON responses use `{ success, message, data }` (and `errors` on validation failures). Password hashes are never returned. Public donor search never includes phone numbers.
+These implementations help protect user accounts and restrict access to authorized application functionality.
 
-### Public
+---
 
-- `GET /api/health`
-- `GET /api/stats`
-- `GET /api/donors/search?bloodGroup=O+&city=Mumbai`
+## 🔄 Application Workflow
 
-### Auth
+1. A user visits the BloodConnect web application.
+2. The user registers or logs in.
+3. The authenticated user accesses the dashboard.
+4. Users can register as donors.
+5. People searching for blood can filter donors by blood group and location.
+6. Users can create and manage blood requests.
+7. Administrators access the admin dashboard to manage platform information.
 
-- `POST /api/auth/register` `{ name, email, password, phone }`
-- `POST /api/auth/login` `{ email, password }`
-- `GET /api/auth/me` Bearer token
+---
 
-### Donors (authenticated unless noted)
+## 🚀 Future Enhancements
 
-- `POST /api/donors` create profile (consent required)
-- `GET /api/donors/me`
-- `PUT /api/donors/me`
-- `GET /api/donors/requests/matching`
-- `PATCH /api/donors/requests/:id/accept`
-- `POST /api/donors/:id/contact` consent-based contact reveal
+The application can be further improved with:
 
-### Blood requests (authenticated)
+- Real-time donor availability updates.
+- Email and SMS notifications.
+- Advanced donor search filters.
+- Google Maps integration for nearby donor discovery.
+- Blood request status tracking.
+- Donor verification system.
+- Emergency blood request alerts.
+- Improved analytics and reporting.
+- Mobile application integration.
+- Cloud deployment and scalable infrastructure.
 
-- `POST /api/requests`
-- `GET /api/requests/mine`
-- `PATCH /api/requests/:id/cancel`
+---
 
-### Admin only
+## 📚 Learning Outcomes
 
-- `GET /api/admin/users`
-- `GET /api/admin/donors`
-- `PUT /api/admin/donors/:id`
-- `GET /api/admin/requests`
-- `PATCH /api/admin/requests/:id/status` `{ status }`
+Through the development of BloodConnect, I gained practical experience in:
 
-## Scripts
+- Full-stack web application development.
+- React.js component-based development.
+- Building RESTful APIs using Express.js.
+- Backend development using Node.js.
+- MongoDB database management.
+- Implementing JWT authentication.
+- Password hashing using bcrypt.
+- Managing frontend and backend integration.
+- Implementing protected routes.
+- Organizing controllers, models, and routes.
+- Working with Git and GitHub.
+- Understanding client-server architecture.
 
-| Location | Command | What it does |
-| --- | --- | --- |
-| `server` | `npm run dev` | Start API with `--watch` |
-| `server` | `npm start` | Start API |
-| `server` | `npm run seed` | Create demo admin from `.env` |
-| `client` | `npm run dev` | Vite dev server |
-| `client` | `npm run build` | Production frontend build |
+---
 
-## Privacy notes
+## 👩‍💻 Developer
 
-- Search cards show name, blood group, city, area, and availability only.
-- Contact (phone/email) is returned only from `POST /api/donors/:id/contact` when the caller is logged in and `shareContactConsent` is true.
-- Admin endpoints can see user phones because they are role-protected on the server.
+**Monika Patidar**
+
+Master of Computer Applications (MCA)
+
+**Project:** BloodConnect – Blood Donor Finder
+
+**Technologies:** React.js, Vite, Node.js, Express.js, MongoDB
+
+**GitHub:** https://github.com/monika421021
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository and share your feedback.
+
+**Disclaimer:** BloodConnect is a software project intended to support blood donor discovery. It does not replace medical advice or professional blood bank verification.
